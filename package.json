@@ -1,7 +1,6 @@
 {
 	"name": "generateur-planning-garde-medecin",
 	"version": "1.0.0",
-	"private": true,
 	"type": "module",
 	"description": "Générateur de planning de garde par RecoMédicales",
 	"author": "Jean-Baptiste FRON",
