@@ -6,6 +6,14 @@
 	"description": "Générateur de planning de garde par RecoMédicales",
 	"author": "Jean-Baptiste FRON",
   "license": "CC-BY-SA-4.0",
+	"repository": {
+    "type": "git",
+    "url": "https://github.com/djibe/generateur-planning-garde-medecin.git"
+  },
+	"bugs": {
+    "url": "https://github.com/djibe/generateur-planning-garde-medecin/issues"
+  },
+	"homepage": "https://planning-de-garde.netlify.app/",
 	"scripts": {
 		"dev": "vite dev",
 		"build": "vite build",
