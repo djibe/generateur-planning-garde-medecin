@@ -12,3 +12,4 @@ Thumbs.db
 !.vscode/extensions.json
 .idea
 TODO.md
+lighthouse-report.*

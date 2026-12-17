@@ -5,10 +5,6 @@
 	import GeneratingOverlay from '#lib/components/GeneratingOverlay.svelte';
 	import WelcomeScreen from '#lib/components/WelcomeScreen.svelte';
 	import { app, type TabId } from '#lib/stores/app.svelte.js';
-	import CalendarView from '#lib/views/CalendarView.svelte';
-	import DoctorView from '#lib/views/DoctorView.svelte';
-	import PhysiciansView from '#lib/views/PhysiciansView.svelte';
-	import SummaryView from '#lib/views/SummaryView.svelte';
 
 	const tabs = [
 		{
@@ -63,16 +59,7 @@
 
 <AppHeader />
 
-{#if !app.ready}
-	<div
-		class="d-flex flex-column align-items-center justify-content-center gap-3 py-5 my-5 text-secondary"
-	>
-		<div class="spinner-border" role="status" aria-hidden="true"></div>
-		<p class="mb-0">Chargement de vos profils…</p>
-	</div>
-{:else if !app.active}
-	<WelcomeScreen />
-{:else}
+{#if app.ready && app.active}
 	<main class="app-main">
 		<nav class="tabbar no-print" aria-label="Sections du planning">
 			{#each tabs as tab (tab.id)}
@@ -93,16 +80,26 @@
 		</nav>
 
 		{#if app.ui.tab === 'medecins'}
-			<PhysiciansView />
+			{#await import('#lib/views/PhysiciansView.svelte') then view}
+				<view.default />
+			{/await}
 		{:else if app.ui.tab === 'synthese'}
-			<SummaryView />
+			{#await import('#lib/views/SummaryView.svelte') then view}
+				<view.default />
+			{/await}
 		{:else if app.ui.tab === 'calendrier'}
-			<CalendarView />
+			{#await import('#lib/views/CalendarView.svelte') then view}
+				<view.default />
+			{/await}
 		{:else}
-			<DoctorView />
+			{#await import('#lib/views/DoctorView.svelte') then view}
+				<view.default />
+			{/await}
 		{/if}
 	</main>
 	{#if app.generating}
 		<GeneratingOverlay />
 	{/if}
+{:else}
+	<WelcomeScreen />
 {/if}

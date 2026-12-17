@@ -4,7 +4,7 @@
 	import TypeBadge from '#lib/components/TypeBadge.svelte';
 	import YearCalendar from '#lib/components/YearCalendar.svelte';
 	import { CATEGORIES } from '#lib/domain/quotas.js';
-	import { isAvailable } from '#lib/domain/generator.js';
+	import { isAvailable } from '#lib/domain/availability.js';
 	import type { SemesterId, Slot } from '#lib/domain/types.js';
 	import { exportPlanningWorkbook } from '#lib/io/excel.js';
 	import { app } from '#lib/stores/app.svelte.js';

@@ -183,6 +183,11 @@ h6,
 	color: var(--bs-secondary-color);
 }
 
+// Keep the heart in the system emoji font so Roboto's "symbols" subset isn't fetched.
+.app-footer .heart {
+	font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+}
+
 .app-footer a {
 	color: inherit;
 	text-decoration: underline;

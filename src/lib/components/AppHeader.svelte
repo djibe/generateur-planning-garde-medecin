@@ -25,7 +25,7 @@
 
 <header class="app-header no-print">
 	<div class="container-xxl d-flex align-items-center gap-3 flex-wrap py-2">
-		<a class="brand" href="#medecins">
+		<a class="brand" href={app.active ? '#medecins' : '/'}>
 			<img class="brand-logo" src="logo.svg" alt="" width="36" height="36" />
 			<span class="brand-text">
 				<strong>Planning de garde</strong>
@@ -52,6 +52,7 @@
 			<button
 				type="button"
 				class="btn btn-sm btn-outline-secondary"
+				aria-label="Nouveau profil"
 				onclick={() => (newOpen = true)}
 				use:tooltip={'Nouveau profil'}
 			>
@@ -63,6 +64,7 @@
 				<button
 					type="button"
 					class="btn btn-sm btn-outline-secondary"
+					aria-label="Dupliquer ce profil pour l'année suivante"
 					onclick={() => app.duplicateProfile()}
 					use:tooltip={"Dupliquer ce profil pour l'année suivante"}
 				>
@@ -83,7 +85,11 @@
 			<span class="vr d-none d-lg-block mx-1"></span>
 
 			<details class="details-menu position-relative">
-				<summary class="btn btn-sm btn-outline-secondary" title="Sauvegarde et import">
+				<summary
+					class="btn btn-sm btn-outline-secondary"
+					title="Sauvegarde et import"
+					aria-label="Sauvegarde et import des données"
+				>
 					<i class="bi bi-archive"></i>
 					<span class="d-none d-xl-inline ms-1">Données</span>
 				</summary>

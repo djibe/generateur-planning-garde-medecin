@@ -32,7 +32,7 @@ export const CATEGORY_SHORT: Record<Category, string> = {
 export const CATEGORY_ICON: Record<Category, string> = {
 	weekday: 'bi-calendar-week',
 	friday: 'bi-calendar-event',
-	saturday: 'bi-calendar-weekend',
+	saturday: 'bi-calendar2-week',
 	sunday: 'bi-sun',
 	holidayEve: 'bi-moon-stars',
 	holiday: 'bi-star'

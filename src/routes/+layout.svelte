@@ -2,7 +2,6 @@
 	import '@fontsource/roboto/400.css';
 	import '@fontsource/roboto/500.css';
 	import '@fontsource/roboto/700.css';
-	import 'bootstrap-icons/font/bootstrap-icons.css';
 	import '../app.scss';
 
 	import { onMount } from 'svelte';

@@ -7,12 +7,8 @@ import {
 	profileSummary,
 	uid
 } from '#lib/domain/factory.js';
-import {
-	generateSchedule,
-	isAvailable,
-	type GenerateOptions,
-	type GenerateResult
-} from '#lib/domain/generator.js';
+import { isAvailable } from '#lib/domain/availability.js';
+import type { GenerateOptions, GenerateResult } from '#lib/domain/generator.js';
 import { emptyEquitableTargets, equitableTargets, quotaTotal } from '#lib/domain/quotas.js';
 import { computeAllStats } from '#lib/domain/stats.js';
 import {
@@ -554,9 +550,11 @@ class AppStore {
 	}
 
 	/** Runs the generator in a worker so the UI (and the spinner) stays responsive. */
-	private requestGeneration(options: GenerateOptions): Promise<GenerateResult> {
+	private async requestGeneration(options: GenerateOptions): Promise<GenerateResult> {
+		const fallback = async () =>
+			(await import('#lib/domain/generator.js')).generateSchedule(options);
 		if (typeof Worker === 'undefined') {
-			return Promise.resolve().then(() => generateSchedule(options));
+			return fallback();
 		}
 		try {
 			const worker = this.ensureGeneratorWorker();
@@ -566,7 +564,7 @@ class AppStore {
 				worker.postMessage({ id, options } satisfies GenerateRequest);
 			});
 		} catch {
-			return Promise.resolve().then(() => generateSchedule(options));
+			return fallback();
 		}
 	}
 

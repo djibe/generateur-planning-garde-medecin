@@ -1,0 +1,120 @@
+// Selective Bootstrap build: only the parts the app actually uses.
+// Bootstrap 5.3 still ships global @import partials, so this file loads
+// functions + our overrides first, then the needed partials.
+@import 'bootstrap/scss/functions';
+
+$primary: #4150f5;
+$secondary: #60657c;
+$success: #12805c;
+$info: #0e7490;
+$warning: #e8a33d;
+$danger: #d92d4b;
+$light: #f4f6fb;
+$dark: #1d2138;
+$body-color: #1d2138;
+$font-family-sans-serif: ('Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+$font-size-base: 0.9375rem;
+$border-color: #e4e7f1;
+$border-radius: 0.75rem;
+$border-radius-sm: 0.5rem;
+$border-radius-lg: 1rem;
+$link-decoration: none;
+$enable-negative-margins: true;
+$focus-ring-width: 0.2rem;
+
+@import 'bootstrap/scss/variables';
+@import 'bootstrap/scss/variables-dark';
+@import 'bootstrap/scss/maps';
+@import 'bootstrap/scss/mixins';
+@import 'bootstrap/scss/utilities';
+
+// Keep only the utilities this app actually uses (the full map is ~90 KB raw CSS).
+$utilities: map-get-multiple(
+	$utilities,
+	(
+		align,
+		float,
+		object-fit,
+		opacity,
+		overflow,
+		display,
+		shadow,
+		position,
+		top,
+		bottom,
+		start,
+		end,
+		border,
+		border-color,
+		border-width,
+		width,
+		max-width,
+		height,
+		max-height,
+		flex,
+		flex-direction,
+		flex-grow,
+		flex-shrink,
+		flex-wrap,
+		justify-content,
+		align-items,
+		align-content,
+		align-self,
+		order,
+		margin,
+		margin-x,
+		margin-y,
+		margin-top,
+		margin-end,
+		margin-bottom,
+		margin-start,
+		padding,
+		padding-x,
+		padding-y,
+		padding-top,
+		padding-end,
+		padding-bottom,
+		padding-start,
+		gap,
+		font-family,
+		font-size,
+		font-style,
+		font-weight,
+		line-height,
+		text-align,
+		text-decoration,
+		text-transform,
+		white-space,
+		word-wrap,
+		color,
+		text-opacity,
+		text-color,
+		background-color,
+		bg-opacity,
+		rounded,
+		visibility,
+		z-index
+	)
+);
+
+// Layout & components
+@import 'bootstrap/scss/root';
+@import 'bootstrap/scss/reboot';
+@import 'bootstrap/scss/type';
+@import 'bootstrap/scss/images';
+@import 'bootstrap/scss/containers';
+@import 'bootstrap/scss/grid';
+@import 'bootstrap/scss/tables';
+@import 'bootstrap/scss/forms';
+@import 'bootstrap/scss/buttons';
+@import 'bootstrap/scss/transitions';
+@import 'bootstrap/scss/button-group';
+@import 'bootstrap/scss/badge';
+@import 'bootstrap/scss/alert';
+@import 'bootstrap/scss/close';
+@import 'bootstrap/scss/tooltip';
+@import 'bootstrap/scss/spinners';
+
+// Helpers & utilities
+@import 'bootstrap/scss/helpers';
+@import 'bootstrap/scss/utilities/api';

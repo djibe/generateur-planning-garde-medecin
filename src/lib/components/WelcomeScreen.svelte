@@ -36,7 +36,7 @@
 	}
 </script>
 
-<div class="container-xxl py-4 py-lg-5">
+<main class="container-xxl py-4 py-lg-5">
 	<div class="hero">
 		<div class="row align-items-center g-4 g-lg-5">
 			<div class="col-lg-6">
@@ -189,4 +189,4 @@
 			</div>
 		</div>
 	</div>
-</div>
+</main>

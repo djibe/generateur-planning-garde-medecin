@@ -1,13 +1,12 @@
 import { diffDays } from '../utils/date';
-import { isAbsentAllYear, isAbsentOn, isUnavailableInSemester } from './absence';
+import { isAbsentAllYear, isUnavailableInSemester } from './absence';
+import { isAvailable } from './availability';
 import { mulberry32 } from './rng';
 import { CATEGORIES, CATEGORY_LABELS, emptyQuota, equitableTargets, quotaTotal } from './quotas';
 import type { Category, Physician, Quota, SemesterId, Slot } from './types';
-import {
-	isSlotBlockedByWeekdays,
-	weekdayPossibleCategories,
-	weekdayPreferenceCost
-} from './weekdays';
+import { weekdayPossibleCategories, weekdayPreferenceCost } from './weekdays';
+
+export { isAvailable };
 
 export interface GenerateOptions {
 	year: number;
@@ -43,11 +42,6 @@ const TOTAL_DAYS_WEIGHT = 4;
 
 function slotRank(slot: Slot): number {
 	return RANK[slot.type] * 10 + (slot.isWeekendBlock ? 5 : 0);
-}
-
-export function isAvailable(physician: Physician, slot: Slot): boolean {
-	if (isSlotBlockedByWeekdays(physician, slot)) return false;
-	return !slot.dates.some((date) => isAbsentOn(physician, date));
 }
 
 interface Move {

@@ -4,14 +4,14 @@
 	"type": "module",
 	"description": "Générateur de planning de garde par RecoMédicales",
 	"author": "Jean-Baptiste FRON",
-  "license": "CC-BY-SA-4.0",
+	"license": "CC-BY-SA-4.0",
 	"repository": {
-    "type": "git",
-    "url": "https://github.com/djibe/generateur-planning-garde-medecin.git"
-  },
+		"type": "git",
+		"url": "https://github.com/djibe/generateur-planning-garde-medecin.git"
+	},
 	"bugs": {
-    "url": "https://github.com/djibe/generateur-planning-garde-medecin/issues"
-  },
+		"url": "https://github.com/djibe/generateur-planning-garde-medecin/issues"
+	},
 	"homepage": "https://planning-de-garde.netlify.app/",
 	"scripts": {
 		"dev": "vite dev",
@@ -21,12 +21,17 @@
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"test": "vitest run",
 		"test:watch": "vitest",
-		"format": "prettier --write ."
+		"format": "prettier --write .",
+		"icons": "node scripts/icons.mjs",
+		"lighthouse": "lighthouse http://localhost:4173/ --chrome-flags=\"--headless=new --no-sandbox\" --only-categories=performance,accessibility,best-practices,seo --view",
+		"lighthouse:json": "lighthouse http://localhost:4173/ --chrome-flags=\"--headless=new --no-sandbox\" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=./lighthouse-report.json --quiet"
 	},
 	"devDependencies": {
 		"@sveltejs/adapter-static": "^4.0.0",
 		"@sveltejs/kit": "^3.1.0",
 		"@sveltejs/vite-plugin-svelte": "^7.3.1",
+		"bootstrap-icons": "^1.13.2",
+		"lighthouse": "^13.9.0",
 		"prettier": "^3.9.10",
 		"prettier-plugin-svelte": "^4.1.1",
 		"sass": "^1.106.1",
@@ -39,7 +44,6 @@
 	"dependencies": {
 		"@fontsource/roboto": "^5.3.0",
 		"bootstrap": "^5.3.8",
-		"bootstrap-icons": "^1.13.2",
 		"exceljs": "^4.4.0",
 		"zod": "^4.6.7"
 	},

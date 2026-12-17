@@ -98,7 +98,7 @@ sont compensés dans les catégories qu'il peut couvrir. Une génération annuel
 
 ## Démarrage
 
-Prérequis : **Node.js 22.17 ou supérieur** (voir `.nvmrc`).
+Prérequis : **Node.js 22.19 ou supérieur** (voir `.nvmrc`).
 
 ```bash
 npm install
@@ -107,15 +107,19 @@ npm run dev        # http://localhost:5173
 
 ### Scripts
 
-| Commande             | Rôle                                  |
-| -------------------- | ------------------------------------- |
-| `npm run dev`        | Serveur de développement              |
-| `npm run build`      | Build statique dans `build/`          |
-| `npm run preview`    | Prévisualisation du build             |
-| `npm run check`      | Vérification TypeScript/Svelte        |
-| `npm test`           | Tests unitaires Vitest (domaine + IO) |
-| `npm run test:watch` | Tests en mode watch                   |
-| `npm run format`     | Formatage Prettier                    |
+| Commande             | Rôle                                           |
+| -------------------- | ---------------------------------------------- |
+| `npm run dev`        | Serveur de développement                       |
+| `npm run build`      | Build statique dans `build/`                   |
+| `npm run preview`    | Prévisualisation du build                      |
+| `npm run check`      | Vérification TypeScript/Svelte                 |
+| `npm test`           | Tests unitaires Vitest (domaine + IO)          |
+| `npm run test:watch` | Tests en mode watch                            |
+| `npm run format`     | Formatage Prettier                             |
+| `npm run icons`      | Régénère `_icons.scss` depuis les SVG utilisés |
+| `npm run lighthouse` | Audit Lighthouse du build preview (port 4173)  |
+
+Pour Lighthouse : lancer `npm run build && npm run preview` dans un terminal, puis `npm run lighthouse` (ou `npm run lighthouse:json`) dans un autre.
 
 ### Conseillé: RTK
 
